@@ -1,4 +1,5 @@
 
+
 # BaseList -  [![version](https://img.shields.io/badge/version-1.0.1-yellow.svg)](https://semver.org)
 
 
@@ -71,7 +72,7 @@ You have all ArrayList methods and:
 * ``addAll(int startPosition, int repeat, AddAll<T> a)``
 	* add all itens using a interface in specific position
 	*  Parameters:
-		* `` int startPosition ``  - position to put the itens
+		* `` int startPosition ``  - position to add the itens
 		* `` int repeat `` - how many times execulte:  ``a.add(int index)``
 		* `` AddALL<T> a `` - inteface with `` add() `` methods
 	* Example:
@@ -107,5 +108,38 @@ You have all ArrayList methods and:
 		//now  the list is -> 1, 2, 3
 		````
 
+* ``addAll(T[] ts)``
+	* and add all itens from array
+	* Parameters:
+		* `` T[] t `` - Array of itens with the same type of List 
+	* Example:
+		````
+		//in this example I will add all itens from this array to the list
+		String[] exampleArray = new String[] { "1", "2", "3" };
+		
+		BaseList<String> exampleStringList = new BaseList<>();
+		exampleStringList.addAll(exampleArray);
 
-# WIP
+		//now the list is -> "1", "2", "3"
+		````
+
+* ``addAll(int startPosition, staT[] ts)``
+	* and add all itens from array in specific position
+	* Parameters:
+		* `` int startPosition `` - position to add the itens
+		* `` T[] t `` - Array of itens with the same type of List 
+	* Example:
+		````
+		// in this example I will get a list and put 3 new itens on 2 position 
+		
+		//in this list I have this 3 Strings
+		// "1", "2", "3" 
+		
+		BaseList<String> exampleList = new BaseList<>(new String[] { "1", "2", "3" }); 
+		
+		// now I will put "6" and "9" on 2 position 
+		exampleList.addAll(2, new String[] { "6", "9" });
+		
+		//now the list is -> "1", "6", "9", "2", "3"
+		````
+		
