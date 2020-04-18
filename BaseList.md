@@ -394,7 +394,7 @@ You have all [ArrayList]([https://developer.android.com/reference/java/util/Arra
 	* Parameters:
 		* `` Count<T> c `` -  Count interface with `` count(int index, T t, int count) : boolean ``
 	* Return
-		* return a count of itens for each true in [`` AddALL<T> ``]() interface
+		* return a count of itens for each true in [`` Count<T> ``]() interface
 	* Example:
 		* Using this object:
 			````
@@ -420,4 +420,43 @@ You have all [ArrayList]([https://developer.android.com/reference/java/util/Arra
 			);
 			// now containsWord is 2
 			````
-* ``  ``
+* `` extract(ExtractList<T, O> e) : BaseList<O> ``
+	* Create a list using [``ExtractList<T, O>``]() interface
+	* Parameters:
+		* `` ExtractList<T, O> e `` -  Extract interface with `` extract(int index, T t, int count) : O ``
+	* Return
+		* return a list of items for each not null item returned in [`` ExtractList<T, O> ``]() interface
+	* Example:
+		* Using this object:
+			````
+			public class Item {
+				public String Value;
+				
+				public Item(String v)  {
+					this.Value = v;
+				}
+			}
+			````
+		* I want to create a list of Strings where each item is ``Item.Value``, but just the values contains ``"word" ``
+			````
+			BaseList<Item> exemple = new BaseList<>();
+			
+			exemple.add(new Item("this isn't contais word"));
+			exemple.add(new Item("Banana"));
+			exemple.add(new Item("aword"));
+			exemple.add(new Item("IDK"));
+	
+			BaseList<String> wordList = exemple.extract((index, item, int count) -> {
+				if (item.Value.contains("word")) {
+					return item.Value;
+				} else {
+					return null;
+				}
+			});
+			// now wordList is -> "this isn't contais word", "aword"
+			````
+				
+* `` extractMap(ExtractListToMap<K, T, O> e) : BaseMap<K, O>``
+	* Map a list using [``ExtractListToMap<K, T, O>``]()
+
+# WIP
