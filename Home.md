@@ -3,11 +3,11 @@
 
 
 ## Why use BaseUtils?
-BaseUtils is a toolbox for help you interact with the android system and code less.
+BaseUtils is a toolbox to help you interact with the android system and codeless.
 
 ## How to use Base Utils?
 
- 1. Add it in your root build.gradle at the end of repositories
+ 1. Add it to your root build.gradle at the end of repositories
 
 ````
 allprojects {
