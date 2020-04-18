@@ -1,5 +1,6 @@
 
 
+
 # BaseList -  [![version](https://img.shields.io/badge/version-1.0.1-yellow.svg)](https://semver.org)
 
 
@@ -10,18 +11,18 @@ BaseList is a cloneable extention of ArrayList.
 You have all ArrayList constructors and:
 
 * `` BaseList(T[] t) ``
-	* Create and add all itens from array
+	* Create and add all items from array
 	* Parameters:
-		* `` T[] t `` - Array of itens with the same type of List 
+		* `` T[] t `` - Array of items with the same type of List 
 	* Example:
 		````
 		String[] exampleArray = new String[] { "1", "2", "3" };
 		BaseList<String> exampleStringList = new BaseList<>(exempleArray);
 		````
 * `` BaseList(String json) ``
-	* Create and  add all itens from json string with gson
+	* Create and  add all items from json string with gson
 	 * Parameters:
-		* `` String json `` - json String of Array of itens with the same type of List
+		* `` String json `` - json String of Array of items with the same type of List
 	* Example:
 		````
 		String exampleJson = "[1, 2, 3]";
@@ -29,10 +30,10 @@ You have all ArrayList constructors and:
 		````
 
 * `` BaseList(int repeat, AddALL<T> a) ``
-	* Create and add itens using a interface
+	* Create and add items using a interface
 	*  Parameters:
 		* `` int repeat `` - how many times execulte:  ``a.add(int index)``
-		* `` AddALL<T> a `` - inteface with `` add() `` methods
+		* `` AddALL<T> a `` - inteface with `` add(int index) `` method
 	* Example:
 		````
 		// in this example I will create a list with this strings
@@ -56,10 +57,10 @@ You have all ArrayList constructors and:
 You have all ArrayList methods and:
 
 * ``addAll(int repeat, AddAll<T> a)``
-	* add all itens using a interface
+	* add all items using a interface
 	*  Parameters:
 		* `` int repeat `` - how many times execulte:  ``a.add(int index)``
-		* `` AddALL<T> a `` - inteface with `` add() `` methods
+		* `` AddALL<T> a `` - inteface with `` add(int index) `` method
 	* Example:
 		````
 		// in this example I will create a list and add this strings
@@ -70,14 +71,14 @@ You have all ArrayList methods and:
 		 ````
 
 * ``addAll(int startPosition, int repeat, AddAll<T> a)``
-	* add all itens using a interface in specific position
+	* add all items using a interface in specific position
 	*  Parameters:
-		* `` int startPosition ``  - position to add the itens
+		* `` int startPosition ``  - position to add the items
 		* `` int repeat `` - how many times execulte:  ``a.add(int index)``
 		* `` AddALL<T> a `` - inteface with `` add() `` methods
 	* Example:
 		````
-		// in this example I will get a list and put  3 new itens on 2 position
+		// in this example I will get a list and put  3 new items on 2 position
 		
 		//in this list I have this 3 Strings
 		// "1", "2", "3"
@@ -94,12 +95,12 @@ You have all ArrayList methods and:
 		//now the list is -> "1", "6", "9", "2", "3"
 		````
 * `` addAll(String json) ``
-	* add all itens from a json String 
+	* add all items from a json String 
 	*  Parameters:
-		* `` String json `` - json String of Array of itens with the same type of List
+		* `` String json `` - json String of Array of items with the same type of List
 	* Example:
 		````
-		//in this example I will add all this itens on exampleJson to the list
+		//in this example I will add all this items on exampleJson to the list
 		String exampleJson = "[1, 2, 3]";
 		
 		BaseList<Integer> exampleIntegerList = new BaseList<>();
@@ -109,12 +110,12 @@ You have all ArrayList methods and:
 		````
 
 * ``addAll(T[] ts)``
-	* and add all itens from array
+	* add all items from array
 	* Parameters:
-		* `` T[] t `` - Array of itens with the same type of List 
+		* `` T[] t `` - Array of items with the same type of List 
 	* Example:
 		````
-		//in this example I will add all itens from this array to the list
+		//in this example I will add all items from this array to the list
 		String[] exampleArray = new String[] { "1", "2", "3" };
 		
 		BaseList<String> exampleStringList = new BaseList<>();
@@ -124,13 +125,13 @@ You have all ArrayList methods and:
 		````
 
 * ``addAll(int startPosition, staT[] ts)``
-	* and add all itens from array in specific position
+	* add all items from array in specific position
 	* Parameters:
-		* `` int startPosition `` - position to add the itens
-		* `` T[] t `` - Array of itens with the same type of List 
+		* `` int startPosition `` - position to add the items
+		* `` T[] t `` - Array of items with the same type of List 
 	* Example:
 		````
-		// in this example I will get a list and put 3 new itens on 2 position 
+		// in this example I will get a list and put 3 new items on 2 position 
 		
 		//in this list I have this 3 Strings
 		// "1", "2", "3" 
@@ -142,4 +143,250 @@ You have all ArrayList methods and:
 		
 		//now the list is -> "1", "6", "9", "2", "3"
 		````
+
+* ``addAllAbsent(Collection<T> ts) : BaseList<Boolean>``
+	* add all absents items from a Collection
+	* Parameters:
+		* `` Collection<T> ts `` - Collection with the same type of list
+	* Return
+		* return a  `` BaseList<Boolean> `` with the same size of `` ts `` where each item is **true** if the item was added otherwise **false**
+	* Example:
+		````
+		// in this example I will get a list and try to add 3 items,
+		// but 2 of this item is already in the list
 		
+		//in this list I have this 3 Strings
+		// "1", "2", "3" 
+		
+		BaseList<String> exampleList = new BaseList<>(new String[] { "1", "2", "3" }); 
+		
+		// now I will add "1", "5", "3"
+		BaseList<Boolean> r = exampleList.addAllAbsent(new BaseList<>(new String[] { "1", "5", "3" }));
+		
+		//now the list is -> "1", "2", "3", "5"
+		//and the r list is -> false, true, false
+		````
+* ``addAllAbsent(int repeat, AddAll<T> a) : BaseList<Boolean>``
+	* add all Absent items using a interface
+	*  Parameters:
+		* `` int repeat `` - how many times execulte:  ``a.add(int index)``
+		* `` AddALL<T> a `` - inteface with `` add(int index) `` method
+	* Return
+		* return a  `` BaseList<Boolean> `` with the same size of `` repeat `` where each item is **true** if the item was added otherwise **false**
+	* Example:
+		````
+		// in this example I will get a list and try to add 3 items,
+		// but 2 of this item is already in the list
+		
+		//in this list I have this 3 Strings
+		// "1", "5", "3" 
+		
+		BaseList<String> exampleList = new BaseList<>(new String[] { "1", "5", "3" }); 
+		
+		// now I will add "1", "2", "3"
+		BaseList<Boolean> r = exampleList.addAllAbsent(3, index ->
+			String.valueof(index)
+		);
+		
+		//now the list is -> "1", "5", "3", "2"
+		//and the r list is -> false, true, false
+		````
+		
+* ``addAllAbsent(int startPosition, Collection<T> ts) : BaseList<Boolean>``
+	* add all absents items from a Collection in a specific position
+	* Parameters:
+		* `` int startPosition `` - Position to add the items
+		* `` Collection<T> ts `` - Collection with the same type of list
+	* Return
+		* return a  `` BaseList<Boolean> `` with the same size of `` ts `` where each item is **true** if the item was added otherwise **false**
+	* Example:
+		````
+		// in this example I will get a list and try to add 3 items
+		// in 2 position, but 2 of this item is already in the list
+		
+		//in this list I have this 3 Strings
+		// "1", "2", "3" 
+		
+		BaseList<String> exampleList = new BaseList<>(new String[] { "1", "2", "3" }); 
+		
+		// now I will add "1", "5", "3"
+		BaseList<Boolean> r = exampleList.addAllAbsent(2, new BaseList<>(new String[] { "1", "5", "3" }));
+		
+		//now the list is -> "1", "2", "5", "3"
+		//and the r list is -> false, true, false
+		````
+		
+* ``addAllAbsent(int startPosition, int repeat, AddAll<T> a) : BaseList<Boolean>``
+	* add all Absent items using a interface  in a specific position 
+	*  Parameters:
+		* `` int startPosition `` - Position to add the items
+		* `` int repeat `` - how many times execulte:  ``a.add(int index)``
+		* `` AddALL<T> a `` - inteface with `` add(int index) `` method
+	* Return
+		* return a  `` BaseList<Boolean> `` with the same size of `` repeat `` where each item is **true** if the item was added otherwise **false**
+	* Example:
+		````
+		// in this example I will get a list and try to add 3 items,
+		// in 2 position, but 2 of this item is already in the list
+		
+		//in this list I have this 3 Strings
+		// "1", "5", "3" 
+		
+		BaseList<String> exampleList = new BaseList<>(new String[] { "1", "5", "3" }); 
+		
+		// now I will add "1", "2", "3"
+		BaseList<Boolean> r = exampleList.addAllAbsent(2, 3, index ->
+			String.valueof(index)
+		);
+		
+		//now the list is -> "1", "5", "2", "3",
+		//and the r list is -> false, true, false
+		````
+		
+* ``addAllAbsent(int startPosition, String json) : BaseList<Boolean>``
+	* add all absents items from a json String in a specific position
+	* Parameters:
+		* `` int startPosition `` - Position to add the items
+		* `` String json `` - json String of Array of items with the same type of List
+	* Return
+		* return a  `` BaseList<Boolean> `` where each item is **true** if the item was added otherwise **false**
+	* Example:
+		````
+		// in this example I will get a list and try to add 3 items
+		// in 2 position, but 2 of this item is already in the list
+		
+		//in this list I have this 3 Integers
+		// 1, 2, 3 
+		
+		BaseList<Integer> exampleList = new BaseList<>(new Integer[] { 1, 2, 3 }); 
+		
+		// now I will add 1, 5, 3
+		BaseList<Boolean> r = exampleList.addAllAbsent(2, "[1, 5, 3]");
+		
+		//now the list is -> 1, 2, 5, 3
+		//and the r list is -> false, true, false
+		````
+
+* ``addAllAbsent(int startPosition, T[] ts) : BaseList<Boolean>``
+	* add all absents items from a Array in a specific position
+	* Parameters:
+		* `` int startPosition `` - Position to add the items
+		* `` T[] ts `` - Array with the same type of list
+	* Return
+		* return a  `` BaseList<Boolean> `` with the same size of `` ts `` where each item is **true** if the item was added otherwise **false**
+	* Example:
+		````
+		// in this example I will get a list and try to add 3 items
+		// in 2 position, but 2 of this item is already in the list
+		
+		//in this list I have this 3 Strings
+		// "1", "2", "3" 
+		
+		BaseList<String> exampleList = new BaseList<>(new String[] { "1", "2", "3" }); 
+		
+		// now I will add "1", "5", "3"
+		BaseList<Boolean> r = exampleList.addAllAbsent(2, new String[] { "1", "5", "3" });
+		
+		//now the list is -> "1", "2", "5", "3"
+		//and the r list is -> false, true, false
+		````
+
+* ``addAllAbsent(String json) : BaseList<Boolean>``
+	* add all absents items from a json String in a specific position
+	* Parameters:
+		* `` String json `` - json String of Array of items with the same type of List
+	* Return
+		* return a  `` BaseList<Boolean> `` where each item is **true** if the item was added otherwise **false**
+	* Example:
+		````
+		// in this example I will get a list and try to add 3 items,
+		// but 2 of this item is already in the list
+		
+		//in this list I have this 3 Integers
+		// 1, 2, 3 
+		
+		BaseList<Integer> exampleList = new BaseList<>(new Integer[] { 1, 2, 3 }); 
+		
+		// now I will add 1, 5, 3
+		BaseList<Boolean> r = exampleList.addAllAbsent("[1, 5, 3]");
+		
+		//now the list is -> 1, 2, 3, 5
+		//and the r list is -> false, true, false
+		````
+
+
+* ``addAllAbsent(T[] ts) : BaseList<Boolean>``
+	* add all absents items from a Array in a specific position
+	* Parameters:
+		* `` T[] ts `` - Array with the same type of list
+	* Return
+		* return a  `` BaseList<Boolean> `` with the same size of `` ts `` where each item is **true** if the item was added otherwise **false**
+	* Example:
+		````
+		// in this example I will get a list and try to add 3 items,
+		// but 2 of this item is already in the list
+		
+		//in this list I have this 3 Strings
+		// "1", "2", "3" 
+		
+		BaseList<String> exampleList = new BaseList<>(new String[] { "1", "2", "3" }); 
+		
+		// now I will add "1", "5", "3"
+		BaseList<Boolean> r = exampleList.addAllAbsent(new String[] { "1", "5", "3" });
+		
+		//now the list is -> "1", "2", "3", "5"
+		//and the r list is -> false, true, false
+		````
+
+* ``addIfAbsent(int index, T t) : boolean``
+	* add if the item is absents in a specific position 
+	* Parameters:
+		* `` int index `` - Position to add the item
+		* `` T t `` - The object to be added If is Absent
+	* Return
+		* return  **true** if the item was added otherwise **false**
+	* Example:
+		````
+		// in this example I will get a list and try to add 2 items
+		// in 2 posotion, but 1 of this item is already in the list
+		
+		//in this list I have this 3 Integers
+		// 1, 2, 3 
+		
+		BaseList<Integer> exampleList = new BaseList<>(new Integer[] { 1, 2, 3 }); 
+		
+		// now I will add 1
+		exampleList.addIfAbsent(2, 1); // return false
+		
+		// now I will add 1
+		exampleList.addIfAbsent(2, 5); // return true
+		
+		//now the list is -> 1, 2, 5, 3
+		````
+
+* ``addIfAbsent(T t) : boolean``
+	* add if the item is absents
+	* Parameters:
+		* `` T t `` - The object to be added If is Absent
+	* Return
+		* return  **true** if the item was added otherwise **false**
+	* Example:
+		````
+		// in this example I will get a list and try to add 2 items,
+		// but 1 of this item is already in the list
+		
+		//in this list I have this 3 Integers
+		// 1, 2, 3 
+		
+		BaseList<Integer> exampleList = new BaseList<>(new Integer[] { 1, 2, 3 }); 
+		
+		// now I will add 1
+		exampleList.addIfAbsent(1); // return false
+		
+		// now I will add 1
+		exampleList.addIfAbsent(5); // return true
+		
+		//now the list is -> 1, 2, 3, 5
+		````
+
+#WIP
