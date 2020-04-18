@@ -519,5 +519,11 @@ You have all [ArrayList]([https://developer.android.com/reference/java/util/Arra
 		*/
 		````
 
+* `` getRandom() : T ``
+	* Get random item from list
+	* Return
+		* return a random item from list or **null** if the list is empty
+
+* 
 
 # WIP
