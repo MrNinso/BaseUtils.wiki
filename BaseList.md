@@ -4,11 +4,11 @@
 # BaseList -  [![version](https://img.shields.io/badge/version-1.0.1-yellow.svg)](https://semver.org)
 
 
-BaseList is a cloneable extention of ArrayList.
+BaseList is a cloneable extension of [ArrayList]([https://developer.android.com/reference/java/util/ArrayList](https://developer.android.com/reference/java/util/ArrayList)).
 
 ## Constructors
 
-You have all ArrayList constructors and:
+You have all ArrayList [constructors]([https://developer.android.com/reference/java/util/ArrayList#public-constructors_1](https://developer.android.com/reference/java/util/ArrayList#public-constructors_1)) and:
 
 * `` BaseList(T[] t) ``
 	* Create and add all items from array
@@ -30,7 +30,7 @@ You have all ArrayList constructors and:
 		````
 
 * `` BaseList(int repeat, AddALL<T> a) ``
-	* Create and add items using a interface
+	* Create and add items using a [`` AddALL<T> ``]() interface
 	*  Parameters:
 		* `` int repeat `` - how many times execulte:  ``a.add(int index)``
 		* `` AddALL<T> a `` - inteface with `` add(int index) `` method
@@ -54,10 +54,10 @@ You have all ArrayList constructors and:
 		 ````
   ## Methods
   
-You have all ArrayList methods and:
+You have all [ArrayList]([https://developer.android.com/reference/java/util/ArrayList#public-methods_1](https://developer.android.com/reference/java/util/ArrayList#public-methods_1)) methods and:
 
 * ``addAll(int repeat, AddAll<T> a)``
-	* add all items using a interface
+	* add all items using a [`` AddALL<T> ``]() interface
 	*  Parameters:
 		* `` int repeat `` - how many times execulte:  ``a.add(int index)``
 		* `` AddALL<T> a `` - inteface with `` add(int index) `` method
@@ -71,7 +71,7 @@ You have all ArrayList methods and:
 		 ````
 
 * ``addAll(int startPosition, int repeat, AddAll<T> a)``
-	* add all items using a interface in specific position
+	* add all items using a [`` AddALL<T> ``]() interface in specific position
 	*  Parameters:
 		* `` int startPosition ``  - position to add the items
 		* `` int repeat `` - how many times execulte:  ``a.add(int index)``
@@ -167,7 +167,7 @@ You have all ArrayList methods and:
 		//and the r list is -> false, true, false
 		````
 * ``addAllAbsent(int repeat, AddAll<T> a) : BaseList<Boolean>``
-	* add all Absent items using a interface
+	* add all Absent items using a [`` AddALL<T> ``]() interface
 	*  Parameters:
 		* `` int repeat `` - how many times execulte:  ``a.add(int index)``
 		* `` AddALL<T> a `` - inteface with `` add(int index) `` method
@@ -217,7 +217,7 @@ You have all ArrayList methods and:
 		````
 		
 * ``addAllAbsent(int startPosition, int repeat, AddAll<T> a) : BaseList<Boolean>``
-	* add all Absent items using a interface  in a specific position 
+	* add all Absent items using a [`` AddALL<T> ``]() interface  in a specific position 
 	*  Parameters:
 		* `` int startPosition `` - Position to add the items
 		* `` int repeat `` - how many times execulte:  ``a.add(int index)``
@@ -388,5 +388,36 @@ You have all ArrayList methods and:
 		
 		//now the list is -> 1, 2, 3, 5
 		````
-
-# WIP
+	
+*  ``countIf(Count<T> c) : int``
+	* Count items using [``Count<T>``]() interface
+	* Parameters:
+		* `` Count<T> c `` -  Count interface with `` count(int index, T t, int count) : boolean ``
+	* Return
+		* return a count of itens for each true in [`` AddALL<T> ``]() interface
+	* Example:
+		* Using this object:
+			````
+			public class Item {
+				public String Value;
+				
+				public Item(String v)  {
+					this.Value = v;
+				}
+			}
+			````
+		* I want to count how many items `` Value `` contais `` "word" ``
+			````
+			BaseList<Item> exemple = new BaseList<>();
+			
+			exemple.add(new Item("this isn't contais word"));
+			exemple.add(new Item("Banana"));
+			exemple.add(new Item("aword"));
+			exemple.add(new Item("IDK"));
+			
+			int containsWord = exemple.countIf((index, item, count) ->
+				item.Value.contains("word")
+			);
+			// now containsWord is 2
+			````
+* ``  ``
