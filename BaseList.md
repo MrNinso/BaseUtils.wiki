@@ -17,7 +17,7 @@ You have all ArrayList [constructors]([https://developer.android.com/reference/j
 	* Example:
 		````
 		String[] exampleArray = new String[] { "1", "2", "3" };
-		BaseList<String> exampleStringList = new BaseList<>(exempleArray);
+		BaseList<String> exampleStringList = new BaseList<>(exampleArray);
 		````
 * `` BaseList(String json) ``
 	* Create and  add all items from json string with gson
@@ -26,7 +26,7 @@ You have all ArrayList [constructors]([https://developer.android.com/reference/j
 	* Example:
 		````
 		String exampleJson = "[1, 2, 3]";
-		BaseList<Integer> exampleIntegerList = new BaseList<>(exempleArray);
+		BaseList<Integer> exampleIntegerList = new BaseList<>(exampleArray);
 		````
 
 * `` BaseList(int repeat, AddALL<T> a) ``
@@ -408,14 +408,14 @@ You have all [ArrayList]([https://developer.android.com/reference/java/util/Arra
 			````
 		* I want to count how many items `` Value `` contais `` "word" ``
 			````
-			BaseList<Item> exemple = new BaseList<>();
+			BaseList<Item> example = new BaseList<>();
 			
-			exemple.add(new Item("this isn't contais word"));
-			exemple.add(new Item("Banana"));
-			exemple.add(new Item("aword"));
-			exemple.add(new Item("IDK"));
+			example.add(new Item("this isn't contais word"));
+			example.add(new Item("Banana"));
+			example.add(new Item("aword"));
+			example.add(new Item("IDK"));
 			
-			int containsWord = exemple.countIf((index, item, count) ->
+			int containsWord = example.countIf((index, item, count) ->
 				item.Value.contains("word")
 			);
 			// now containsWord is 2
@@ -439,14 +439,14 @@ You have all [ArrayList]([https://developer.android.com/reference/java/util/Arra
 			````
 		* I want to create a list of Strings where each item is ``Item.Value``, but just the values contains ``"word" ``
 			````
-			BaseList<Item> exemple = new BaseList<>();
+			BaseList<Item> example = new BaseList<>();
 			
-			exemple.add(new Item("this isn't contais word"));
-			exemple.add(new Item("Banana"));
-			exemple.add(new Item("aword"));
-			exemple.add(new Item("IDK"));
+			example.add(new Item("this isn't contais word"));
+			example.add(new Item("Banana"));
+			example.add(new Item("aword"));
+			example.add(new Item("IDK"));
 	
-			BaseList<String> wordList = exemple.extract((index, item, int count) -> {
+			BaseList<String> wordList = example.extract((index, item, int count) -> {
 				if (item.Value.contains("word")) {
 					return item.Value;
 				} else {
@@ -475,14 +475,14 @@ You have all [ArrayList]([https://developer.android.com/reference/java/util/Arra
 			````
 		* I want to create a  `` BaseMap<Integer, String> ``  from a `` Baselist<Item> `` where  String is value and Integer is intem index on list
 			````
-			BaseList<Item> exemple = new BaseList<>();
+			BaseList<Item> example = new BaseList<>();
 			
-			exemple.add(new Item("this isn't contais word"));
-			exemple.add(new Item("Banana"));
-			exemple.add(new Item("aword"));
-			exemple.add(new Item("IDK"));
+			example.add(new Item("this isn't contais word"));
+			example.add(new Item("Banana"));
+			example.add(new Item("aword"));
+			example.add(new Item("IDK"));
 	
-			BaseMap<Integer, String> myMap = exemple.extractMap((index, item, int count) -> {
+			BaseMap<Integer, String> myMap = example.extractMap((index, item, int count) -> {
 				return new BaseEntry<>(index, item.Value);
 			});
 			/* now myMap is 
@@ -493,6 +493,31 @@ You have all [ArrayList]([https://developer.android.com/reference/java/util/Arra
 			*/
 			````
 				
+* `` forEach(Each<T> e) ``
+	*  Run `` each(int index , T t) `` from [``Each<T>``]() interface for each item in list
+	* Parameters:
+		* `` Each<T, O> e `` -  Each interface with `` each(int index, T t) ``
+	* Example:
+		````
+		// in this example I will print a list of String
+		BaseList<String> example = new BaseList<>();
+		 
+		example.add("this isn't contais word");
+		example.add("Banana"); 
+		example.add("aword");
+		example.add("IDK");
+		 
+		example.forEach((index, string) ->
+			System.ot.println(string);
+		);
+
+		/*Thre output will be ->
+			this isn't contais word
+			Banana
+			aword
+			IDK
+		*/
+		````
 
 
 # WIP
