@@ -457,6 +457,42 @@ You have all [ArrayList]([https://developer.android.com/reference/java/util/Arra
 			````
 				
 * `` extractMap(ExtractListToMap<K, T, O> e) : BaseMap<K, O>``
-	* Map a list using [``ExtractListToMap<K, T, O>``]()
+	* Map a list using [``ExtractListToMap<K, T, O>``]() inteface
+	* Parameters:
+		* `` ExtractListToMap<K, T, O> e `` - ExtractListToMap interface with `` map(int index, T t, int count) : Entry<K, O> ``
+	* Return
+		* return a `` BaseMap<K, O> ``  
+	* Example:
+		* Using this object:
+			````
+			public class Item {
+				public String Value;
+				
+				public Item(String v)  {
+					this.Value = v;
+				}
+			}
+			````
+		* I want to create a  `` BaseMap<Integer, String> ``  from a `` Baselist<Item> `` where  String is value and Integer is intem index on list
+			````
+			BaseList<Item> exemple = new BaseList<>();
+			
+			exemple.add(new Item("this isn't contais word"));
+			exemple.add(new Item("Banana"));
+			exemple.add(new Item("aword"));
+			exemple.add(new Item("IDK"));
+	
+			BaseMap<Integer, String> myMap = exemple.extractMap((index, item, int count) -> {
+				return new BaseEntry<>(index, item.Value);
+			});
+			/* now myMap is 
+				0 -> "this isn't contais word"
+				1 -> "Banana"
+				2 -> "aword"
+				3 -> "IDK"
+			*/
+			````
+				
+
 
 # WIP
