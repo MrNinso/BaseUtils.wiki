@@ -461,7 +461,7 @@ You have all [ArrayList]([https://developer.android.com/reference/java/util/Arra
 	* Parameters:
 		* `` ExtractListToMap<K, T, O> e `` - ExtractListToMap interface with `` map(int index, T t, int count) : Entry<K, O> ``
 	* Return
-		* return a `` BaseMap<K, O> ``  
+		* return a `` BaseMap<K, O> ``  using not null item returned Entry in  [``ExtractListToMap<K, T, O>``]() interface
 	* Example:
 		* Using this object:
 			````
@@ -524,6 +524,41 @@ You have all [ArrayList]([https://developer.android.com/reference/java/util/Arra
 	* Return
 		* return a random item from list or **null** if the list is empty
 
-* 
-
+* `` map(MapList<K, T> m) : BaseMap<K, T> ``
+	* Map a List using  `` getKey(int index, T t) : K `` returned keys from  [``MapList<K, T>``]() interface
+	* Parameters:
+		* ``MapList<K, T> m`` - MapList interface with `` getKey(int index, T t) : K ``
+	* Example:
+		* Using this object:
+			````
+			public class Item {
+				public String Value;
+				
+				public Item(String v)  {
+					this.Value = v;
+				}
+			}
+			````
+		* I want to create a  `` BaseMap<Integer, Item> ``  from a `` Baselist<Item> `` where Integer is item index on list
+			````
+			BaseList<Item> example = new BaseList<>();
+			
+			example.add(new Item("this isn't contais word"));
+			example.add(new Item("Banana"));
+			example.add(new Item("aword"));
+			example.add(new Item("IDK"));
+	
+			BaseMap<Integer, Item> myMap = example.map((index, item ) -> {
+				return index;
+			});
+			/* now myMap is 
+				0 -> Item {Value: "this isn't contais word"}
+				1 -> Item {Value: "Banana"}
+				2 -> Item {Value: "aword"}
+				3 -> Item {Value: "IDK"}
+			*/
+			```` 
+			
+* `` removeAllIf(RemoveIf<T> r) : BaseList<T> ``
+	*  Remove 
 # WIP
