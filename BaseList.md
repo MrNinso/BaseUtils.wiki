@@ -4,7 +4,7 @@
 # BaseList -  [![version](https://img.shields.io/badge/version-1.0.1-yellow.svg)](https://semver.org)
 
 
-BaseList is a cloneable extension of [ArrayList](https://developer.android.com/reference/java/util/ArrayList).
+BaseListia is a extension of [ArrayList](https://developer.android.com/reference/java/util/ArrayList).
 
 ## Constructors
 
