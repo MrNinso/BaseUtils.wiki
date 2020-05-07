@@ -4,7 +4,7 @@
 # BaseList -  [![version](https://img.shields.io/badge/version-1.0.1-yellow.svg)](https://semver.org)
 
 
-BaseList is a cloneable extension of [ArrayList]([https://developer.android.com/reference/java/util/ArrayList](https://developer.android.com/reference/java/util/ArrayList)).
+BaseList is a cloneable extension of [ArrayList](https://developer.android.com/reference/java/util/ArrayList).
 
 ## Constructors
 
@@ -54,7 +54,7 @@ You have all ArrayList [constructors]([https://developer.android.com/reference/j
 		 ````
   ## Methods
   
-You have all [ArrayList]([https://developer.android.com/reference/java/util/ArrayList#public-methods_1](https://developer.android.com/reference/java/util/ArrayList#public-methods_1)) methods and:
+You have all [ArrayList](https://developer.android.com/reference/java/util/ArrayList) methods and:
 
 * ``addAll(int repeat, AddAll<T> a)``
 	* add all items using a [`` AddALL<T> ``]() interface
