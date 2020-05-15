@@ -1,5 +1,5 @@
 
-# Welcome to the BaseUtils wiki! -  [![version](https://img.shields.io/badge/version-1.0.1-yellow.svg)](https://semver.org)
+# Welcome to the BaseUtils wiki! -  [![version](https://img.shields.io/badge/version-1.0.5.RC-yellow.svg)](https://semver.org)
 
 
 ## Why use BaseUtils?
